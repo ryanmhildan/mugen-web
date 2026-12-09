@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+/*
+ * Mugen Web design tokens.
+ * Direction: dark neutral ground derived from Mugen's own tokens.css (#0a0a0a/#141414)
+ * with the logo's wisteria-violet (#c7bcff -> #7e67f0) as the single deliberate accent.
+ * All text/background pairs verified >= 4.5:1 WCAG AA via antislop-human contrast-check.py.
+ */
+:root {
+  color-scheme: dark;
+
+  --bg: #050506;
+  --bg-elevated: #0b0b0d;
+  --surface: #121216;
+  --surface-raised: #18181d;
+  --surface-hover: #212128;
+
+  --border: rgba(255, 255, 255, 0.11);
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.19);
+
+  --text: #f4f4f6;
+  --text-secondary: #b0b0bc;
+  --text-muted: #8e8e9c;
+
+  /* Mugen logo violet accent */
+  --accent: #6d54e8;
+  --accent-hover: #5e45da;
+  --accent-active: #5138cb;
+  --accent-text: #ffffff;
+  --accent-light: #a593ff;
+  --accent-soft: rgba(165, 147, 255, 0.14);
+  --accent-border: rgba(165, 147, 255, 0.34);
+
+  /* Semantic diff & status tokens */
+  --success: #5cc08a;
+  --success-soft: rgba(92, 192, 138, 0.14);
+  --danger: #f06a5f;
+  --danger-soft: rgba(240, 106, 95, 0.14);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  /* R-39: Every enabled interactive control shows pointer cursor; disabled shows not-allowed */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* R-32: High-contrast visible keyboard focus ring */
+  :focus-visible {
+    outline: 2px solid var(--accent-light);
+    outline-offset: 2px;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+}
+
+.font-mono-code {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Skip link for keyboard accessibility (R-32) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 12px 18px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  left: 16px;
+  top: 12px;
+}
+
+/* Hero subtle radial violet spotlight anchored directly behind the infinity hero focal point (R-01, R-13 dose cap: 1 element) */
+.hero-ambient {
+  background-image:
+    radial-gradient(60% 42% at 50% 0%, rgba(126, 103, 240, 0.16) 0%, rgba(126, 103, 240, 0) 70%);
+}
+
+/* Subtle section hairline */
+.section-rule {
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* One-shot hero entrance animation (MOTION 2, respects prefers-reduced-motion) */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-hero-enter {
+    animation: hero-enter 420ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+  .animate-hero-enter-delay-1 {
+    animation: hero-enter 460ms 70ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+  .animate-hero-enter-delay-2 {
+    animation: hero-enter 500ms 140ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
