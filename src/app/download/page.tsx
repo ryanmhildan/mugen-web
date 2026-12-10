@@ -9,7 +9,7 @@ import { getMugenReleaseData, PROVIDERS, RELEASES_URL } from "@/lib/mugen";
 export const metadata: Metadata = {
   title: "Download",
   description:
-    "Download Mugen desktop installers for Windows (.exe) and Linux (.deb, .AppImage), or build from source with Node.js 24+.",
+    "Download Mugen desktop installers for Windows (.exe) and Linux (.deb, .AppImage), set up Claude Code, Antigravity, Codex, OpenCode, Kiro, Grok Build, or Muse Code, or build from source.",
 };
 
 export default async function DownloadPage() {
@@ -18,7 +18,7 @@ export default async function DownloadPage() {
   return (
     <div className="mx-auto max-w-[1380px] px-5 py-16 sm:px-8 sm:py-24 lg:px-10">
       {/* Header */}
-      <div className="max-w-[720px]">
+      <div className="max-w-[740px]">
         <p className="font-mono-code text-xs text-[var(--accent-light)]">
           Latest release · {release.tag}
         </p>
@@ -59,44 +59,78 @@ export default async function DownloadPage() {
 
       {/* Set up an agent */}
       <section id="agents" className="section-rule mt-16 pt-14">
-        <div className="max-w-[680px]">
+        <div className="max-w-[760px]">
           <h2 className="text-2xl font-semibold tracking-[-0.025em] text-[var(--text)] sm:text-3xl">
             Install at least one coding agent
           </h2>
           <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
             Mugen runs the CLIs you sign in to locally. Open Settings -&gt; Providers inside Mugen
-            to verify detected binaries, check versions, or point Mugen at a custom path.
+            to verify detected binaries, check versions, or point Mugen at a custom path. Through
+            OpenCode, you can also configure API-key providers such as Groq or OpenRouter while
+            keeping keys inside OpenCode&apos;s config.
           </p>
         </div>
 
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {PROVIDERS.map((provider) => (
             <div
               key={provider.id}
-              className="min-w-0 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg-elevated)] p-5"
+              className="flex min-w-0 flex-col justify-between rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg-elevated)] p-5"
             >
-              <div className="flex items-center gap-3">
-                <Image
-                  src={provider.markSrc}
-                  alt={provider.markAlt}
-                  width={22}
-                  height={22}
-                  className="h-[22px] w-[22px]"
-                />
-                <div>
-                  <h3 className="text-base font-semibold text-[var(--text)]">{provider.name}</h3>
-                  <p className="text-xs text-[var(--text-muted)]">{provider.installLabel}</p>
+              <div>
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-3">
+                    <Image
+                      src={provider.markSrc}
+                      alt={provider.markAlt}
+                      width={22}
+                      height={22}
+                      className="h-[22px] w-[22px] shrink-0"
+                    />
+                    <div className="min-w-0">
+                      <h3 className="text-base font-semibold text-[var(--text)]">
+                        {provider.name}
+                      </h3>
+                      <p className="text-xs text-[var(--text-muted)]">{provider.installLabel}</p>
+                    </div>
+                  </div>
+                  {provider.experimental && (
+                    <span className="font-mono-code shrink-0 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)]">
+                      Experimental
+                    </span>
+                  )}
                 </div>
               </div>
 
               <div className="mt-4 space-y-2.5">
                 <div>
-                  <p className="mb-1 text-xs text-[var(--text-muted)]">Install or update</p>
-                  <CopyCommand command={provider.installCmd} label={`${provider.name} install`} compact />
+                  <div className="mb-1 flex items-center justify-between gap-2">
+                    <p className="text-xs text-[var(--text-muted)]">Install or verify CLI</p>
+                    {provider.installUrl && (
+                      <a
+                        href={provider.installUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs text-[var(--accent-light)] hover:text-[var(--text)]"
+                      >
+                        <span>Docs</span>
+                        <ExternalIcon size={12} />
+                      </a>
+                    )}
+                  </div>
+                  <CopyCommand
+                    command={provider.installCmd}
+                    label={`${provider.name} install`}
+                    compact
+                  />
                 </div>
                 <div>
                   <p className="mb-1 text-xs text-[var(--text-muted)]">Sign in</p>
-                  <CopyCommand command={provider.signInCmd} label={`${provider.name} sign in`} compact />
+                  <CopyCommand
+                    command={provider.signInCmd}
+                    label={`${provider.name} sign in`}
+                    compact
+                  />
                 </div>
               </div>
             </div>
@@ -106,7 +140,7 @@ export default async function DownloadPage() {
         <div className="mt-8 overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--bg-elevated)]">
           <Image
             src="/screenshots/settings-providers.png"
-            alt="Mugen Settings Providers screen showing Claude, Antigravity, and Codex authenticated"
+            alt="Mugen Settings Providers screen showing detected agent CLIs and authentication status"
             width={1440}
             height={360}
             sizes="(max-width: 1380px) 100vw, 1300px"
@@ -123,8 +157,20 @@ export default async function DownloadPage() {
               Run in the browser or build from source
             </h2>
             <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
-              Requires Node.js 24 or newer. Running <code className="text-sm text-[var(--accent-light)]">npm run dev</code> starts both the local WebSocket server and the web UI at{" "}
+              Requires Node.js 24 or newer. Running{" "}
+              <code className="text-sm text-[var(--accent-light)]">npm run dev</code> starts both
+              the local WebSocket server and the web UI at{" "}
               <code className="text-sm text-[var(--accent-light)]">http://localhost:5180</code>.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+              On Linux, <code className="text-xs text-[var(--text)]">npm install</code> compiles
+              the terminal&apos;s native module (<code className="text-xs text-[var(--text)]">node-pty</code>),
+              so install Python, <code className="text-xs text-[var(--text)]">make</code>, and a
+              C++ compiler first (
+              <code className="text-xs text-[var(--accent-light)]">
+                sudo apt install build-essential python3
+              </code>
+              ).
             </p>
             <div className="mt-5">
               <Link

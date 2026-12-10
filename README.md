@@ -20,15 +20,15 @@
 
 </div>
 
-The public site for [Mugen](https://github.com/ryanmhildan/mugen), the local desktop interface for running Claude Code, Antigravity, and Codex from one window using your existing subscriptions.
+The public site for [Mugen](https://github.com/ryanmhildan/mugen), the local desktop interface for running Claude Code, Antigravity, Codex, OpenCode, Kiro, Grok Build, and Muse Code from one window using your existing subscriptions.
 
-Built with Next.js App Router, React 19, TypeScript, and Tailwind CSS v4. Release versions, installer links, and repository star counts are fetched from the GitHub API with 1-hour ISR caching and fall back to the verified `v0.4.0` release metadata when offline or rate-limited.
+Built with Next.js App Router, React 19, TypeScript, and Tailwind CSS v4. Release versions, installer links, and repository star counts are fetched from the GitHub API with 1-hour ISR caching and fall back to the verified `v0.6.0` release metadata when offline or rate-limited.
 
 ## Pages
 
 | Route | What it covers |
 | --- | --- |
-| `/` | Product overview, OS-aware download CTA, interactive desktop screenshot viewer, BYOS provider commands, interactive Research -> Review -> Execute walkthrough, Git worktree highlights, per-thread access mode matrix, interface style previews, and monorepo overview |
+| `/` | Product overview, OS-aware download CTA, interactive desktop screenshot viewer, BYOS and shared-ACP provider commands, interactive Research -> Review -> Execute walkthrough, tabbed side panel showcase (changes, files, terminals, browsers), Git worktree highlights, per-thread access mode matrix, interface style previews, and monorepo overview |
 | `/download` | Latest release download cards with client-side OS detection (Windows `.exe`, Ubuntu/Debian `.deb`, Linux `.AppImage`, macOS roadmap note), SHA-256 release link, agent CLI setup commands, and build-from-source instructions |
 | `/docs` | Quick start, provider setup and protocol comparison table, mid-thread handoff and Research -> Review -> Execute, permissions and `127.0.0.1` trust boundaries, Git worktrees and Claude Code session import, system architecture, and roadmap |
 
@@ -64,7 +64,7 @@ npm run start         # Serve the built production app locally
 | [`src/app/globals.css`](src/app/globals.css) | Dark neutral and wisteria-violet design tokens, focus and cursor base rules, reduced-motion handling |
 | [`src/lib/mugen.ts`](src/lib/mugen.ts) | GitHub Releases and repo fetcher (`revalidate: 3600`), provider specs, access modes, and roadmap data |
 | [`src/components/`](src/components) | Header, footer, OS-aware download controls, copyable CLI blocks, and interactive feature showcases |
-| [`public/marks/`](public/marks) | Official provider SVG marks (Claude, Antigravity, Codex) from LobeHub Icons |
+| [`public/marks/`](public/marks) | Official provider SVG marks (Claude, Antigravity, Codex, OpenCode, Kiro, Grok, Muse) from LobeHub Icons |
 | [`public/screenshots/`](public/screenshots) | Desktop screenshots copied from the Mugen repository |
 
 ## Environment variables
@@ -92,4 +92,4 @@ Because the project uses standard Next.js App Router APIs with no platform-speci
 
 ## Trademarks & attribution
 
-Claude is a trademark of Anthropic. Antigravity and Gemini are trademarks of Google. Codex, ChatGPT, and GPT are trademarks of OpenAI. Provider icons come from [LobeHub Icons](https://github.com/lobehub/lobe-icons) (MIT). Mugen is an independent open-source project and is not affiliated with or endorsed by these companies.
+Claude is a trademark of Anthropic. Antigravity and Gemini are trademarks of Google. Codex, ChatGPT, and GPT are trademarks of OpenAI. Kiro is a product of Amazon Web Services, Grok of xAI, and Muse of Meta. Provider icons come from [LobeHub Icons](https://github.com/lobehub/lobe-icons) (MIT). Mugen is an independent open-source project and is not affiliated with or endorsed by these companies.

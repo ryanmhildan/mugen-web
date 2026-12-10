@@ -24,14 +24,14 @@ export const metadata: Metadata = {
     template: "%s | Mugen",
   },
   description:
-    "Run Claude Code, Antigravity, and Codex in one local desktop interface. Bring your own subscriptions, switch models mid-thread, and isolate parallel work in git worktrees.",
+    "Run Claude Code, Antigravity, Codex, OpenCode, Kiro, Grok Build, and Muse Code in one local desktop interface with tabbed files, terminals, browsers, and git worktrees.",
   icons: {
     icon: "/favicon.svg",
   },
   openGraph: {
     title: "Mugen: One desktop for your coding agents",
     description:
-      "Run Claude Code, Antigravity, and Codex in one local desktop interface using the subscriptions you already pay for.",
+      "Run Claude Code, Antigravity, Codex, OpenCode, and ACP coding agents in one local desktop with files, terminals, browsers, and git worktrees.",
     type: "website",
     images: [
       {
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Mugen: One desktop for your coding agents",
     description:
-      "Run Claude Code, Antigravity, and Codex in one local desktop interface using the subscriptions you already pay for.",
+      "Run Claude Code, Antigravity, Codex, OpenCode, and ACP coding agents in one local desktop with files, terminals, browsers, and git worktrees.",
     images: ["/screenshots/start.png"],
   },
 };

@@ -61,9 +61,10 @@ export function SiteFooter() {
 
         <p className="mt-6 border-t border-[var(--border-subtle)] pt-6 text-xs leading-relaxed text-[var(--text-muted)]">
           Claude is a trademark of Anthropic. Antigravity and Gemini are trademarks of Google.
-          Codex, ChatGPT, and GPT are trademarks of OpenAI. Provider icons from LobeHub Icons
-          (MIT). Mugen is an independent open-source project and is not affiliated with or endorsed
-          by these companies.
+          Codex, ChatGPT, and GPT are trademarks of OpenAI. Kiro is a product of Amazon Web
+          Services, Grok of xAI, and Muse of Meta. Provider icons from LobeHub Icons (MIT). Mugen
+          is an independent open-source project and is not affiliated with or endorsed by these
+          companies.
         </p>
       </div>
     </footer>

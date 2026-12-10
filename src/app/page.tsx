@@ -6,6 +6,7 @@ import { DownloadButton } from "@/components/DownloadButton";
 import { HeroProviderTiles } from "@/components/HeroProviderTiles";
 import { HeroShowcase } from "@/components/HeroShowcase";
 import { CheckIcon, ExternalIcon, GitHubIcon } from "@/components/Icons";
+import { SidePanelShowcase } from "@/components/SidePanelShowcase";
 import { StylePreview } from "@/components/StylePreview";
 import { WorkflowShowcase } from "@/components/WorkflowShowcase";
 import { getMugenReleaseData, PROVIDERS, REPO_URL } from "@/lib/mugen";
@@ -17,11 +18,11 @@ const MONOREPO_PACKAGES = [
   },
   {
     name: "apps/server",
-    role: "Local Node 24 orchestrator on 127.0.0.1, provider adapters, git worktrees, and built-in node:sqlite.",
+    role: "Local Node 24 orchestrator on 127.0.0.1, SDK/ACP/JSON-RPC adapters, node-pty terminals, git worktrees, and built-in node:sqlite.",
   },
   {
     name: "apps/web",
-    role: "React + Vite desktop UI and token-based design system.",
+    role: "React + Vite desktop UI, tabbed side panel, and token-based design system.",
   },
   {
     name: "apps/desktop",
@@ -35,17 +36,19 @@ const DAILY_DETAILS = [
     body: "Paste, drop, or attach up to 4 images per message and every agent sees them. Type @ in the composer to reference project files directly.",
   },
   {
-    title: "Import existing Claude Code sessions",
-    body: "Pull transcripts from ~/.claude/projects and continue them as a forked branch. Your original Claude Code session file is never modified.",
+    title: "Slash commands and transcript compaction",
+    body: "Type / to switch access levels, open a panel, start a thread, or run Claude Code commands and skills. Long threads compact cleanly in the transcript.",
   },
   {
-    title: "Commands and Claude Code skills at hand",
-    body: "Type / to switch access levels, open the Changes panel, start a new thread, or run Claude Code slash commands and skills.",
+    title: "Import existing Claude Code sessions",
+    body: "Pull transcripts from ~/.claude/projects and continue them as a forked branch. Your original Claude Code session file is never modified.",
   },
 ];
 
 export default async function HomePage() {
   const release = await getMugenReleaseData();
+  const coreProviders = PROVIDERS.filter((p) => p.tier === "core");
+  const acpProviders = PROVIDERS.filter((p) => p.tier === "acp");
 
   return (
     <>
@@ -59,10 +62,10 @@ export default async function HomePage() {
               One desktop for your coding agents.
             </h1>
 
-            <p className="animate-hero-enter-delay-1 mx-auto mt-6 max-w-[680px] text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-              Run Claude Code, Antigravity, and Codex from one fast local interface. Research a
-              change with Gemini, review the plan, and let Claude or Codex build it in the same
-              thread.
+            <p className="animate-hero-enter-delay-1 mx-auto mt-6 max-w-[700px] text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+              Run Claude Code, Antigravity, Codex, OpenCode, Kiro, and more from one fast local
+              interface. Research with Gemini, review the plan, and let Claude or Codex build it in
+              the same thread.
             </p>
 
             <div className="animate-hero-enter-delay-2 mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
@@ -98,42 +101,43 @@ export default async function HomePage() {
       {/* Bring your own subscriptions */}
       <section id="providers" className="section-rule bg-[var(--bg)]">
         <div className="mx-auto max-w-[1380px] px-5 py-20 sm:px-8 sm:py-28 lg:px-10 lg:py-40">
-          <div className="max-w-[760px]">
+          <div className="max-w-[780px]">
             <h2 className="text-[clamp(1.85rem,3.5vw,2.85rem)] font-semibold leading-[1.12] tracking-[-0.03em] text-[var(--text)]">
-              Bring the subscriptions you already pay for.
+              Bring the subscriptions and API configs you already have.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
               Mugen drives each agent through its official CLI and your local sign-in. It has no
               account of its own, resells no tokens, and never reads or forwards your credentials.
+              Through OpenCode, you can also use Groq, OpenRouter, or any OpenAI-compatible key
+              while keeping keys strictly in OpenCode&apos;s config.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3 lg:mt-14">
-            {PROVIDERS.map((provider) => (
+          {/* 4 core providers */}
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-14 xl:grid-cols-4">
+            {coreProviders.map((provider) => (
               <article
                 key={provider.id}
                 className="flex min-w-0 flex-col justify-between rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg-elevated)] p-5"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--surface)]">
-                        <Image
-                          src={provider.markSrc}
-                          alt={provider.markAlt}
-                          width={22}
-                          height={22}
-                          className="h-[22px] w-[22px]"
-                        />
-                      </span>
-                      <div>
-                        <h3 className="text-base font-semibold text-[var(--text)]">
-                          {provider.name}
-                        </h3>
-                        <p className="font-mono-code text-xs text-[var(--text-muted)]">
-                          {provider.protocol}
-                        </p>
-                      </div>
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--surface)]">
+                      <Image
+                        src={provider.markSrc}
+                        alt={provider.markAlt}
+                        width={22}
+                        height={22}
+                        className="h-[22px] w-[22px]"
+                      />
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="text-base font-semibold text-[var(--text)]">
+                        {provider.name}
+                      </h3>
+                      <p className="font-mono-code truncate text-xs text-[var(--text-muted)]">
+                        {provider.protocol}
+                      </p>
                     </div>
                   </div>
 
@@ -154,6 +158,51 @@ export default async function HomePage() {
                 </div>
               </article>
             ))}
+          </div>
+
+          {/* 3 shared-ACP agents added in v0.6.0 */}
+          <div className="mt-6 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/70 p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-sm font-semibold text-[var(--text)]">
+                Also on Mugen&apos;s shared ACP adapter
+              </p>
+              <p className="font-mono-code text-xs text-[var(--text-muted)]">
+                Models discovered directly from each CLI
+              </p>
+            </div>
+            <div className="mt-4 grid gap-4 md:grid-cols-3">
+              {acpProviders.map((provider) => (
+                <div
+                  key={provider.id}
+                  className="flex min-w-0 flex-col justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--surface)]/70 p-4"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <Image
+                        src={provider.markSrc}
+                        alt={provider.markAlt}
+                        width={20}
+                        height={20}
+                        className="h-5 w-5 shrink-0"
+                      />
+                      <span className="text-sm font-semibold text-[var(--text)]">
+                        {provider.name}
+                      </span>
+                    </div>
+                    {provider.experimental && (
+                      <span className="font-mono-code rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)]">
+                        Experimental
+                      </span>
+                    )}
+                  </div>
+                  <CopyCommand
+                    command={provider.signInCmd}
+                    label={`${provider.name} sign-in command`}
+                    compact
+                  />
+                </div>
+              ))}
+            </div>
           </div>
 
           <ul className="mt-8 grid gap-4 border-t border-[var(--border-subtle)] pt-8 text-sm text-[var(--text-secondary)] sm:grid-cols-3">
@@ -180,8 +229,28 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Side panel: Code, terminals, and browsers (v0.6.0 flagship) */}
+      <section id="side-panel" className="section-rule bg-[var(--bg)]">
+        <div className="mx-auto max-w-[1380px] px-5 py-20 sm:px-8 sm:py-28 lg:px-10 lg:py-40">
+          <div className="max-w-[780px]">
+            <h2 className="text-[clamp(1.85rem,3.5vw,2.85rem)] font-semibold leading-[1.12] tracking-[-0.03em] text-[var(--text)]">
+              Code, terminals, and browsers beside the chat.
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
+              Keep everything for a task inside one tabbed side panel: review diffs, read files
+              with syntax highlighting, run persistent shells that survive thread switches, and
+              open live browser tabs for the app your agent is building. Press + to add a tab.
+            </p>
+          </div>
+
+          <div className="mt-10 lg:mt-12">
+            <SidePanelShowcase />
+          </div>
+        </div>
+      </section>
+
       {/* Git built-in & parallel worktrees */}
-      <section id="git" className="section-rule bg-[var(--bg)]">
+      <section id="git" className="section-rule bg-[var(--bg-elevated)]/40">
         <div className="mx-auto max-w-[1380px] px-5 py-20 sm:px-8 sm:py-28 lg:px-10 lg:py-40">
           <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16 xl:gap-20">
             <div className="min-w-0">
@@ -252,7 +321,7 @@ export default async function HomePage() {
       </section>
 
       {/* Control & daily workflow */}
-      <section id="control" className="section-rule bg-[var(--bg-elevated)]/40">
+      <section id="control" className="section-rule bg-[var(--bg)]">
         <div className="mx-auto max-w-[1380px] px-5 py-20 sm:px-8 sm:py-28 lg:px-10 lg:py-40">
           <div className="max-w-[760px]">
             <h2 className="text-[clamp(1.85rem,3.5vw,2.85rem)] font-semibold leading-[1.12] tracking-[-0.03em] text-[var(--text)]">
@@ -286,7 +355,7 @@ export default async function HomePage() {
       </section>
 
       {/* Open source & architecture */}
-      <section id="open-source" className="section-rule bg-[var(--bg)]">
+      <section id="open-source" className="section-rule bg-[var(--bg-elevated)]/40">
         <div className="mx-auto max-w-[1380px] px-5 py-20 sm:px-8 sm:py-28 lg:px-10 lg:py-40">
           <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16 xl:gap-20">
             <div className="min-w-0">
@@ -295,8 +364,8 @@ export default async function HomePage() {
               </h2>
               <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
                 Every provider sits behind a small async-generator adapter that emits one shared
-                event model. Store threads locally in SQLite with zero native addons using Node
-                24&apos;s built-in <code className="text-sm text-[var(--accent-light)]">node:sqlite</code>.
+                event model. Store threads locally in SQLite using Node 24&apos;s built-in{" "}
+                <code className="text-sm text-[var(--accent-light)]">node:sqlite</code>.
               </p>
 
               <div className="mt-6 space-y-2.5">
@@ -353,20 +422,20 @@ export default async function HomePage() {
       </section>
 
       {/* Bottom CTA */}
-      <section className="section-rule bg-[var(--bg-elevated)]/50">
+      <section className="section-rule bg-[var(--bg)]">
         <div className="mx-auto max-w-[900px] px-5 py-24 text-center sm:px-8 sm:py-32 lg:py-44">
           <h2 className="text-[clamp(1.95rem,4vw,3.1rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-[var(--text)]">
             One interface for every coding agent you run.
           </h2>
-          <p className="mx-auto mt-4 max-w-[540px] text-base leading-relaxed text-[var(--text-secondary)]">
+          <p className="mx-auto mt-4 max-w-[560px] text-base leading-relaxed text-[var(--text-secondary)]">
             Install Mugen v{release.version}, point it at the agent CLIs you already signed in to,
-            and keep your threads, diffs, and worktrees in one window.
+            and keep your threads, files, terminals, browsers, and worktrees in one window.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
             <DownloadButton release={release} size="lg" />
             <Link
               href="/download"
-              className="inline-flex min-h-[48px] items-center justify-center rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg)] px-5 py-3 text-[15px] font-medium text-[var(--text)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface)]"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] px-5 py-3 text-[15px] font-medium text-[var(--text)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface)]"
             >
               All platforms & checksums
             </Link>

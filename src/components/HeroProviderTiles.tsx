@@ -7,20 +7,38 @@ const TILES = [
   {
     name: "Claude Code",
     src: "/marks/claude.svg",
-    position: "left-[2%] top-[10%] -rotate-6",
+    position: "left-[2%] top-[8%] -rotate-6",
     depth: 10,
+  },
+  {
+    name: "OpenCode",
+    src: "/marks/opencode.svg",
+    position: "left-[6%] top-[44%] rotate-3",
+    depth: 13,
+  },
+  {
+    name: "Kiro",
+    src: "/marks/kiro.svg",
+    position: "left-[13%] top-[2%] rotate-6",
+    depth: 8,
   },
   {
     name: "Antigravity",
     src: "/marks/antigravity.svg",
-    position: "right-[4%] top-[6%] rotate-6",
+    position: "right-[3%] top-[6%] rotate-6",
     depth: 14,
   },
   {
     name: "Codex",
     src: "/marks/codex.svg",
-    position: "right-[8%] top-[44%] -rotate-3",
-    depth: 8,
+    position: "right-[7%] top-[44%] -rotate-3",
+    depth: 9,
+  },
+  {
+    name: "Grok Build",
+    src: "/marks/grok.svg",
+    position: "right-[14%] top-[2%] -rotate-6",
+    depth: 11,
   },
 ];
 
@@ -50,7 +68,7 @@ export function HeroProviderTiles() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-0 hidden h-[440px] lg:block"
+      className="pointer-events-none absolute inset-x-0 top-0 hidden h-[440px] xl:block"
       style={{ ["--px" as string]: "0", ["--py" as string]: "0" }}
     >
       {TILES.map((tile) => (
